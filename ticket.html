@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>Birthday Ticket — Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090f;
+      --panel: #11111b;
+      --panel2: #171724;
+      --text: #f5f3ff;
+      --muted: #89889e;
+      --purple: #a78bfa;
+      --green: #b7f7c5;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(124,58,237,.17), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(76,29,149,.13), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: radial-gradient(rgba(255,255,255,.3) .7px, transparent .7px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 28px 70px;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 75px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .brand-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #a78bfa, #6d28d9);
+      box-shadow: 0 0 25px rgba(167,139,250,.25);
+      color: white;
+      font-size: 18px;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font: 10px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* HEADER */
+
+    .heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--purple);
+      font: 11px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--purple);
+      opacity: .6;
+    }
+
+    .heading h1 {
+      font-size: clamp(36px, 6vw, 65px);
+      font-weight: 900;
+      letter-spacing: -3.5px;
+      line-height: 1.05;
+    }
+
+    .heading h1 span {
+      background: linear-gradient(100deg, #c4b5fd, #8b5cf6, #e9d5ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 17px;
+      line-height: 1.7;
+    }
+
+    /* LAYOUT */
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 55px;
+      align-items: start;
+    }
+
+    .editor {
+      background: rgba(17,17,27,.82);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+      backdrop-filter: blur(20px);
+    }
+
+    .editor-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+
+    .editor-heading h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .editor-heading span {
+      font: 9px "DM Mono", monospace;
+      color: var(--purple);
+      letter-spacing: 1px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      color: #c3c0d5;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .field label small {
+      color: #77758b;
+      font-weight: 400;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #0c0c14;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: white;
+      outline: none;
+      font-size: 12px;
+      transition: .2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(167,139,250,.7);
+      box-shadow: 0 0 0 3px rgba(167,139,250,.1);
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #555467;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hint {
+      color: #77758b;
+      font-size: 10px;
+      line-height: 1.6;
+      margin-top: 7px;
+    }
+
+    /* BUTTON */
+
+    .generate-btn {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: var(--green);
+      color: #102318;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      overflow: hidden;
+      transition: .25s ease;
+      box-shadow: 0 0 25px rgba(183,247,197,.08);
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(183,247,197,.2);
+      background: #d0ffda;
+    }
+
+    .generate-btn:active {
+      transform: scale(.98);
+    }
+
+    .generate-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .share-area {
+      display: none;
+      margin-top: 20px;
+      padding-top: 19px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp .35s ease;
+    }
+
+    .share-area.visible {
+      display: block;
+    }
+
+    .share-title {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .share-url {
+      width: 100%;
+      padding: 11px;
+      background: #09090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #aaa4c5;
+      font: 10px "DM Mono", monospace;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(167,139,250,.3);
+      background: rgba(167,139,250,.1);
+      color: #c4b5fd;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .copy-btn:hover {
+      background: rgba(167,139,250,.2);
+    }
+
+    /* PREVIEW */
+
+    .preview {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preview-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .preview-top h2 {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .preview-top span {
+      color: var(--muted);
+      font: 9px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    /* TICKET */
+
+    .ticket {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      display: grid;
+      grid-template-columns: 1fr 135px;
+      min-height: 310px;
+      border-radius: 19px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(167,139,250,.22), transparent 40%),
+        linear-gradient(135deg, #21183a, #11101d 65%, #171126);
+      border: 1px solid rgba(196,181,253,.28);
+      box-shadow:
+        0 30px 90px rgba(0,0,0,.45),
+        0 0 60px rgba(124,58,237,.12);
+      transform-style: preserve-3d;
+      transition: transform .3s ease, box-shadow .3s ease;
+      animation: ticketIn .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .ticket:hover {
+      transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-5px);
+      box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 70px rgba(139,92,246,.2);
+    }
+
+    .ticket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.08) 48%, transparent 65%);
+      transform: translateX(-120%);
+      animation: ticketShine 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .ticket-main {
+      position: relative;
+      padding: 29px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .ticket-main::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: 0;
+      bottom: 0;
+      border-right: 1px dashed rgba(196,181,253,.4);
+    }
+
+    .ticket-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ticket-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .ticket-logo {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 0 20px rgba(167,139,250,.3);
+    }
+
+    .ticket-brand strong {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .ticket-brand small {
+      color: #a59cbb;
+      font: 8px "DM Mono", monospace;
+    }
+
+    .ticket-tag {
+      padding: 6px 9px;
+      border: 1px solid rgba(196,181,253,.25);
+      border-radius: 5px;
+      color: #c4b5fd;
+      font: 8px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .ticket-content {
+      margin: 29px 0;
+    }
+
+    .ticket-kicker {
+      color: #b9a2ff;
+      font: 9px "DM Mono", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .ticket-title {
+      font-size: clamp(25px, 4vw, 39px);
+      font-weight: 900;
+      letter-spacing: -1.9px;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+
+    .ticket-title span {
+      color: #b9a2ff;
+    }
+
+    .ticket-recipient {
+      color: #b7b1c9;
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    .ticket-recipient strong {
+      color: white;
+    }
+
+    .ticket-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ticket-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ticket-info small {
+      color: #8d84a6;
+      font: 8px "DM Mono", monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .ticket-info strong {
+      color: #eee9ff;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .ticket-info-group {
+      display: flex;
+      gap: 25px;
+    }
+
+    .ticket-stub {
+      position: relative;
+      padding: 25px 12px;
+      background: rgba(5,5,12,.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: "";
+      position: absolute;
+      left: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #11101b;
+    }
+
+    .ticket-stub::before { top: -9px; }
+    .ticket-stub::after { bottom: -9px; }
+
+    .stub-label {
+      color: #9c91b9;
+      font: 8px "DM Mono", monospace;
+      letter-spacing: 2px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .barcode {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      height: 52px;
+      width: 80px;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .barcode span {
+      display: block;
+      height: 100%;
+      background: #e7dcff;
+      border-radius: 1px;
+    }
+
+    .barcode span:nth-child(3n) { width: 3px; }
+    .barcode span:nth-child(3n + 1) { width: 1px; }
+    .barcode span:nth-child(3n + 2) { width: 2px; }
+
+    .stub-code {
+      color: #a99dc4;
+      font: 7px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .stub-number {
+      font-size: 26px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -2px;
+    }
+
+    .ticket-note {
+      color: #aaa2bd;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.7;
+      margin-top: 25px;
+      max-width: 500px;
+    }
+
+    .ticket-note strong {
+      color: #d5c7ff;
+    }
+
+    /* VIEW MODE */
+
+    .view-mode {
+      display: none;
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .view-mode.visible {
+      display: block;
+    }
+
+    .view-mode h3 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 9px;
+    }
+
+    .view-mode p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .edit-link {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #c4b5fd;
+      background: rgba(167,139,250,.1);
+      border: 1px solid rgba(167,139,250,.25);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .edit-link:hover {
+      background: rgba(167,139,250,.2);
+    }
+
+    .error {
+      display: none;
+      margin-top: 15px;
+      color: #ff9a9a;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .error.visible {
+      display: block;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      margin-top: 90px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #626174;
+      font: 9px "DM Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    @keyframes ticketIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes ticketShine {
+      0%, 65%, 100% { transform: translateX(-120%); }
+      80% { transform: translateX(120%); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 850px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .editor {
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .preview {
+        grid-row: 1;
+      }
+
+      .nav {
+        margin-bottom: 55px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 23px 15px 45px;
+      }
+
+      .heading h1 {
+        letter-spacing: -2px;
+      }
+
+      .ticket {
+        grid-template-columns: 1fr 85px;
+        min-height: 285px;
+      }
+
+      .ticket-main {
+        padding: 21px 17px;
+      }
+
+      .ticket-stub {
+        padding: 20px 5px;
+      }
+
+      .ticket-info-group {
+        gap: 13px;
+      }
+
+      .ticket-title {
+        font-size: 28px;
+      }
+
+      .ticket-brand strong {
+        font-size: 8px;
+      }
+
+      .ticket-tag {
+        font-size: 7px;
+        padding: 5px;
+      }
+
+      .barcode {
+        width: 65px;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        BIRTHDAY STUDIO
+      </div>
+      <div class="nav-label">DIGITAL INVITATIONS / 001</div>
+    </nav>
+
+    <header class="heading">
+      <div class="eyebrow">YOUR SPECIAL EVENT</div>
+      <h1>Make it a <span>birthday.</span></h1>
+      <p>Keine langweiligen Einladungen. Erstelle dein eigenes<br>
+        Birthday Ticket und teile es mit deinen Freunden.</p>
+    </header>
+
+    <section class="workspace">
+
+      <!-- EDITOR -->
+      <div class="editor" id="editor">
+        <div class="editor-heading">
+          <h2>Deine Einladung</h2>
+          <span>EDITOR / 01</span>
+        </div>
+
+        <div class="field">
+          <label for="recipient">Für wen ist die Einladung?</label>
+          <input id="recipient" maxlength="60" placeholder="z. B. Max Mustermann" value="Alex">
+        </div>
+
+        <div class="field">
+          <label for="location">Veranstaltungsort</label>
+          <input id="location" maxlength="100" placeholder="z. B. Partyraum, Berlin" value="The Secret Location">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Datum</label>
+            <input id="date" type="date">
+          </div>
+          <div class="field">
+            <label for="time">Uhrzeit</label>
+            <input id="time" type="time" value="18:00">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Persönliche Nachricht <small>(optional)</small></label>
+          <textarea id="message" maxlength="180" placeholder="Ich würde mich freuen, wenn du dabei bist!">Du bist herzlich eingeladen! Ich freue mich auf dich.</textarea>
+        </div>
+
+        <button class="generate-btn" id="generate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v18M3 12h18"/>
+          </svg>
+          Einladung generieren
+        </button>
+
+        <div class="error" id="error"></div>
+
+        <div class="share-area" id="shareArea">
+          <div class="share-title">Dein persönlicher Einladungslink</div>
+          <div class="share-url" id="shareUrl"></div>
+          <button class="copy-btn" id="copyBtn">LINK KOPIEREN ↗</button>
+          <p class="hint">Jeder mit diesem Link kann deine Einladung ansehen.</p>
+        </div>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview">
+        <div class="preview-top">
+          <h2>Live Preview</h2>
+          <span>YOUR TICKET</span>
+        </div>
+
+        <article class="ticket" id="ticket">
+
+          <div class="ticket-main">
+            <div class="ticket-brand">
+              <div class="ticket-brand-left">
+                <div class="ticket-logo">✦</div>
+                <div>
+                  <strong>BIRTHDAY EVENT</strong><br>
+                  <small>OFFICIAL INVITATION</small>
+                </div>
+              </div>
+              <div class="ticket-tag">VIP ACCESS</div>
+            </div>
+
+            <div class="ticket-content">
+              <div class="ticket-kicker">YOU'RE INVITED TO</div>
+              <h2 class="ticket-title">THE <span>BIRTHDAY</span><br>PARTY.</h2>
+              <p class="ticket-recipient">Admit one: <strong id="previewRecipient">Alex</strong></p>
+            </div>
+
+            <div class="ticket-footer">
+              <div class="ticket-info-group">
+                <div class="ticket-info">
+                  <small>DATE / TIME</small>
+                  <strong id="previewDate">TO BE ANNOUNCED</strong>
+                  <strong id="previewTime">18:00</strong>
+                </div>
+                <div class="ticket-info">
+                  <small>LOCATION</small>
+                  <strong id="previewLocation">The Secret Location</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-stub">
+            <div class="stub-label">BIRTHDAY PASS</div>
+            <div class="stub-number">01</div>
+
+            <div class="barcode">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="stub-code">BDAY-001</div>
+          </div>
+
+        </article>
+
+        <p class="ticket-note" id="previewMessage">
+          Du bist herzlich eingeladen! Ich freue mich auf dich.
+        </p>
+
+        <div class="view-mode" id="viewMode">
+          <h3>You're on the guest list.</h3>
+          <p>Dieses Ticket ist deine persönliche Geburtstagseinladung.<br>
+            Wir freuen uns auf dich!</p>
+          <button class="edit-link" id="editBtn">✎ Eigene Einladung erstellen</button>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <span>BIRTHDAY STUDIO © 2026</span>
+      <span>MADE FOR GOOD MEMORIES.</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const fields = {
+      recipient: $("recipient"),
+      location: $("location"),
+      date: $("date"),
+      time: $("time"),
+      message: $("message")
+    };
+
+    const ticket = $("ticket");
+    const editor = $("editor");
+    const viewMode = $("viewMode");
+    const shareArea = $("shareArea");
+    const errorBox = $("error");
+
+    // UTF-8-safe Base64URL encoding
+    function encodeInvitation(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let binary = "";
+
+      bytes.forEach(byte => {
+        binary += String.fromCharCode(byte);
+      });
+
+      return btoa(binary)
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
+    }
+
+    // UTF-8-safe Base64URL decoding
+    function decodeInvitation(encoded) {
+      const base64 = encoded
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+      const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+      const binary = atob(padded);
+
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function getInvitationData() {
+      return {
+        recipient: fields.recipient.value.trim(),
+        location: fields.location.value.trim(),
+        date: fields.date.value,
+        time: fields.time.value,
+        message: fields.message.value.trim()
+      };
+    }
+
+    function formatDate(value) {
+      if (!value) return "TO BE ANNOUNCED";
+
+      const date = new Date(value + "T12:00:00");
+
+      return new Intl.DateTimeFormat("de-DE", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }).format(date).toUpperCase();
+    }
+
+    function renderTicket(data) {
+      $("previewRecipient").textContent = data.recipient || "Guest";
+      $("previewLocation").textContent = data.location || "Location TBA";
+      $("previewDate").textContent = formatDate(data.date);
+      $("previewTime").textContent = data.time || "TIME TBA";
+      $("previewMessage").textContent = data.message || "Wir freuen uns auf dich!";
+    }
+
+    function updatePreview() {
+      renderTicket(getInvitationData());
+    }
+
+    // Live preview
+    Object.values(fields).forEach(field => {
+      field.addEventListener("input", updatePreview);
+    });
+
+    // Generate shareable URL
+    $("generate").addEventListener("click", () => {
+      const data = getInvitationData();
+
+      if (!data.recipient || !data.location) {
+        errorBox.textContent = "Bitte gib einen Empfänger und einen Veranstaltungsort an.";
+        errorBox.classList.add("visible");
+        return;
+      }
+
+      errorBox.classList.remove("visible");
+
+      const encoded = encodeInvitation(data);
+      const url = new URL(window.location.href);
+
+      url.searchParams.set("invite", encoded);
+
+      const shareLink = url.toString();
+
+      $("shareUrl").textContent = shareLink;
+      shareArea.classList.add("visible");
+
+      // Keep the generated invitation in the browser URL.
+      window.history.replaceState({}, "", shareLink);
+
+      $("generate").innerHTML = "✓ Einladung erstellt!";
+    });
+
+    // Copy link
+    $("copyBtn").addEventListener("click", async () => {
+      const url = $("shareUrl").textContent;
+
+      try {
+        await navigator.clipboard.writeText(url);
+        $("copyBtn").textContent = "✓ LINK KOPIERT!";
+      } catch {
+        const input = document.createElement("textarea");
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+        $("copyBtn").textContent = "✓ LINK KOPIERT!";
+      }
+
+      setTimeout(() => {
+        $("copyBtn").textContent = "LINK KOPIEREN ↗";
+      }, 2200);
+    });
+
+    // Switch back to editor
+    $("editBtn").addEventListener("click", () => {
+      editor.style.display = "";
+      viewMode.classList.remove("visible");
+      shareArea.classList.remove("visible");
+      window.history.replaceState({}, "", window.location.pathname);
+    });
+
+    // Load invitation from URL
+    function loadInvitation() {
+      const params = new URLSearchParams(window.location.search);
+      const encoded = params.get("invite");
+
+      if (!encoded) {
+        updatePreview();
+        return;
+      }
+
+      try {
+        const data = decodeInvitation(encoded);
+
+        if (
+          !data ||
+          typeof data !== "object" ||
+          typeof data.recipient !== "string" ||
+          typeof data.location !== "string" ||
+          typeof data.message !== "string" ||
+          typeof data.date !== "string" ||
+          typeof data.time !== "string" ||
+          data.recipient.length > 60 ||
+          data.location.length > 100 ||
+          data.message.length > 180
+        ) {
+          throw new Error("Invalid invitation");
+        }
+
+        fields.recipient.value = data.recipient;
+        fields.location.value = data.location;
+        fields.date.value = data.date;
+        fields.time.value = data.time;
+        fields.message.value = data.message;
+
+        renderTicket(data);
+
+        editor.style.display = "none";
+        viewMode.classList.add("visible");
+
+        $("previewMessage").style.display = data.message ? "block" : "none";
+
+      } catch (error) {
+        errorBox.textContent = "Dieser Einladungslink ist ungültig oder beschädigt.";
+        errorBox.classList.add("visible");
+        updatePreview();
+      }
+    }
+
+    loadInvitation();
+  </script>
+</body>
+</html>
