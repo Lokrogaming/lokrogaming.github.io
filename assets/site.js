@@ -191,8 +191,24 @@
       root.setAttribute('data-season', season);
       if (!document.querySelector('.seasonal-atmosphere')) {
         var layer = document.createElement('div'); layer.className = 'seasonal-atmosphere'; layer.setAttribute('aria-hidden', 'true');
-        var glyphs = season === 'spring' ? ['✿','❀'] : season === 'summer' ? ['·','✦'] : season === 'autumn' ? ['🍂','🍁'] : ['❄','✧'];
-        for (var i = 0; i < 24; i++) { var p = document.createElement('span'); p.className = 'seasonal-particle' + (season === 'autumn' ? ' is-leaf' : ''); p.textContent = glyphs[i % glyphs.length]; p.style.left = (i * 47 % 100) + '%'; p.style.setProperty('--fall-duration', (season === 'autumn' ? 13 + i % 12 : 10 + i % 9) + 's'); p.style.setProperty('--fall-delay', (-i * .8) + 's'); p.style.setProperty('--leaf-sway', (i % 2 ? '-' : '') + (22 + (i * 13 % 45)) + 'px'); p.style.fontSize = (16 + i % 11) + 'px'; layer.appendChild(p); }
+        var glyphs = season === 'spring' ? ['✿','❀'] : season === 'summer' ? ['·','✦'] : season === 'autumn' ? ['🍂','🍁'] : ['❄','✧','❅','☃'];
+        var iceGlyphs = ['│','¦','⁀'];
+        var count = season === 'winter' ? 32 : 24;
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement('span');
+          var isIce = season === 'winter' && i % 3 === 0;
+          p.className = 'seasonal-particle'
+            + (season === 'autumn' ? ' is-leaf' : isIce ? ' is-ice' : ' is-snow');
+          p.textContent = isIce ? iceGlyphs[i % iceGlyphs.length] : glyphs[i % glyphs.length];
+          p.style.left = (i * 47 % 100) + '%';
+          p.style.setProperty('--fall-duration', season === 'autumn' ? (13 + i % 12) + 's'
+            : isIce ? (6 + i % 6) + 's' : (10 + i % 10) + 's');
+          p.style.setProperty('--fall-delay', (-i * .7) + 's');
+          p.style.setProperty('--snow-sway', (i % 2 ? '-' : '') + (18 + (i * 11 % 50)) + 'px');
+          p.style.setProperty('--leaf-sway', (i % 2 ? '-' : '') + (22 + (i * 13 % 45)) + 'px');
+          p.style.fontSize = isIce ? (8 + i % 9) + 'px' : (14 + i % 14) + 'px';
+          layer.appendChild(p);
+        }
         document.body.appendChild(layer);
       }
     } else { root.removeAttribute('data-season'); var old = document.querySelector('.seasonal-atmosphere'); if (old) old.remove(); }

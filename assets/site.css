@@ -364,6 +364,33 @@ html.light[data-season="winter"] { --bg: #eff4f8 !important; --bg-elev: #f9fcff 
   82% { transform: translate3d(calc(var(--leaf-sway) * -.4), 88vh, 0) rotate(260deg); }
   100% { transform: translate3d(var(--leaf-sway), 118vh, 0) rotate(330deg); }
 }
+
+/* Winter: Schnee treibt sanft, Eis-Splitter fallen geradlinig */
+.seasonal-particle.is-snow {
+  animation-name: snow-drift;
+  animation-timing-function: linear;
+  filter: drop-shadow(0 2px 8px rgba(168, 215, 255, .45));
+}
+.seasonal-particle.is-ice {
+  animation-name: ice-fall;
+  animation-timing-function: linear;
+  color: #eef6ff;
+  text-shadow: 0 0 10px rgba(168, 215, 255, .75);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  opacity: .9;
+}
+@keyframes snow-drift {
+  0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  25%  { transform: translate3d(var(--snow-sway), 30vh, 0) rotate(30deg); }
+  50%  { transform: translate3d(calc(var(--snow-sway) * -.5), 60vh, 0) rotate(70deg); }
+  75%  { transform: translate3d(var(--snow-sway), 90vh, 0) rotate(110deg); }
+  100% { transform: translate3d(calc(var(--snow-sway) * -.3), 118vh, 0) rotate(140deg); }
+}
+@keyframes ice-fall {
+  0%   { transform: translate3d(0, -12vh, 0) rotate(10deg); }
+  100% { transform: translate3d(2vw, 118vh, 0) rotate(120deg); }
+}
 @media (min-width: 768px) {
   body { padding-bottom: 2rem; }
   body > section:first-of-type { min-height: 28rem; }
